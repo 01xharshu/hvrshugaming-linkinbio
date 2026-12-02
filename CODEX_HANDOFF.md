@@ -188,3 +188,63 @@
 - Next action: Build and test homepage-to-collection and specific case opening and closing.
 - Verification: `npm run build` passed. Browser test clicked a homepage box and saw the complete collection with no case selected, then opened Red Dead Redemption specifically and confirmed its matching details; outside click initiated closing. Console reported no warnings or errors.
 - Next action: Review the updated preview at `http://127.0.0.1:5173/`.
+
+## Social profile links — 2026-12-02
+- Last updated: 2026-12-02 10:57 IST
+- Task: Point Instagram, YouTube and Facebook links to @hvrshugaming.
+- Status: COMPLETE
+- Completed: Inspected existing homepage links; all currently point to platform homepages. Search did not return indexed profile results.
+- Files changed: CODEX_HANDOFF.md (this entry).
+- Evidence: `src/App.jsx` and web search for the supplied handle.
+- Blockers: Profile ownership and availability cannot be established from search; use the standard handle-based URLs requested by the user.
+- Next action: Replace every platform homepage link with its corresponding handle URL, build and verify the rendered destinations.
+- Milestone: Replaced all seven homepage platform links with the supplied handle's standard Instagram, Facebook and YouTube profile URLs in `src/App.jsx`.
+- Next action: Run the production build and confirm all rendered hrefs; note any profile-resolution limitation.
+- Verification: `npm run build` passed; source inspection confirmed two Instagram, two Facebook and three YouTube links use the intended handle URLs. `curl -L` returned HTTP 200 for each URL, although that alone does not verify profile ownership or rule out login/interstitial pages.
+- Next action: User can check the profile destinations in the preview.
+
+## Correct Facebook profile — 2026-12-02
+- Last updated: 2026-12-02 10:58 IST
+- Task: Replace the guessed Facebook handle URL with the profile URL supplied by the user.
+- Status: COMPLETE
+- Completed: Located both Facebook links in `src/App.jsx`; preserved existing worktree changes.
+- Files changed: CODEX_HANDOFF.md (this entry).
+- Evidence: User-provided Facebook profile URL and source inspection.
+- Blockers: None.
+- Next action: Update both Facebook links, build, and verify the resulting destinations.
+- Milestone: Updated both Facebook links in `src/App.jsx` to the exact user-supplied profile URL.
+- Next action: Run the production build and confirm both Facebook destinations.
+- Verification: `npm run build` passed; source inspection confirmed both Facebook links point to the exact supplied URL.
+- Next action: Review the link in the local preview.
+
+## Add Lies of P and Mafia sequels — 2026-12-02
+- Last updated: 2026-12-02 11:02 IST
+- Task: Add Lies of P, Mafia II: Definitive Edition, and Mafia III: Definitive Edition to the DVD collection.
+- Status: COMPLETE
+- Completed: Reviewed the collection data and checked the games, developers, release dates, and Steam IDs against their Steam listings. Interpreting the request as both Mafia sequels in their Definitive Editions; matching the existing PS4/PS5 labels and 100% placeholder.
+- Files changed: CODEX_HANDOFF.md (this entry).
+- Evidence: Steam listings for IDs 1627720, 1030830, and 360430.
+- Blockers: None.
+- Next action: Check each cover URL, add the three entries, build, and verify them in the running collection.
+- Milestone: Added three collection entries with distinct Steam cover IDs, developers, release dates, platform labels, and the existing 100% played display in `src/App.jsx`. All three cover URLs returned HTTP 200.
+- Next action: Build and verify the three covers and case details in the local preview.
+- Verification milestone: `npm run build` passed; browser inspection confirmed the three new entries, their metadata and all three cover images loaded, with no console warnings or errors.
+- Next action: Review the three new cases in the local collection.
+
+## Restore missing homepage image — 2026-12-02
+- Last updated: 2026-12-02 11:03 IST
+- Task: Restore the user-linked image missing from the website.
+- Status: IN_PROGRESS
+- Completed: Received the direct Facebook CDN image URL; need to inspect the image and compare with existing site assets.
+- Files changed: CODEX_HANDOFF.md (this entry).
+- Evidence: User-provided image URL and current project source.
+- Blockers: None yet.
+- Next action: Retrieve and inspect the supplied image, identify where it belongs, and implement a durable local asset if available.
+- Blocker: The user-provided Facebook CDN URL returns HTTP 403 / “URL signature mismatch” in both curl and browser. The existing Instagram CDN hero URL also returns HTTP 403; no matching local hero image exists in the project. The Facebook profile presents a login prompt.
+- Next action: Ask the user to attach the intended image directly or provide a working public image URL; inspect it, then save it locally and replace the expired hero URL if it is the intended hero.
+- 2026-12-02 11:07 IST user direction: Use the supplied image URL despite the retrieval error. Updating the hero and desktop background to the exact URL; will report the observed load result rather than claiming it works.
+- Next action: Replace the two existing expired image references, build, and verify the preview.
+- Milestone: Replaced the prior Instagram CDN image URL in both the homepage hero and desktop background with the exact user-supplied Facebook CDN URL in `styles.css`.
+- Next action: Build and verify whether the supplied URL now loads in the preview.
+- Verification: `npm run build` passed. The local preview still shows a blank hero because the supplied URL returns HTTP 403 / “URL signature mismatch”; inserting it unchanged cannot make Facebook serve the image. The requested visual restoration remains IN_PROGRESS.
+- Next action: Obtain the same image as an attachment or a working public URL, save it in `public/`, and update the hero and desktop background to use that local asset.
