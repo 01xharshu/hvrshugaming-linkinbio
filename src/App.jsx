@@ -103,7 +103,7 @@ function GameShelf() {
     document.body.classList.add('shelf-modal-open');
     return () => { document.removeEventListener('keydown', onKey); document.body.classList.remove('shelf-modal-open'); };
   }, [expanded, selected]);
-  const shelfGames = games.slice(0, 6);
+  const shelfGames = games.slice(0, 5);
   return <section className="game-shelf-section" aria-label="Game collection">
     <div className="shelf-heading"><h2>My Games</h2></div>
     <div className="shelf-stage">
