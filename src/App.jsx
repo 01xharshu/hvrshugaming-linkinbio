@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { PikaIcon } from '@pikaicons/react';
+import { ArrowRightIcon, FacebookSolidIcon, InstagramSolidIcon, PlayCircleSolidIcon, Share01Icon, YoutubeSolidIcon } from '@pikaicons/core-free';
 
 const games = [
   { title: 'Resident Evil Village', studio: 'CAPCOM', developer: 'Capcom', release: '7 May 2021', platform: 'PS5', art: '1196590', tone: '#a7b5a1' },
@@ -103,6 +105,7 @@ function GameShelf() {
   }, [expanded, selected]);
   const shelfGames = games.slice(0, 6);
   return <section className="game-shelf-section" aria-label="Game collection">
+    <div className="shelf-heading"><h2>My Games</h2></div>
     <div className="shelf-stage">
       <div className="shelf-cases">{shelfGames.map((game, i) => <ShelfSpine key={game.title} game={game} index={i} onClick={() => setExpanded(true)} />)}</div>
       <div className="shelf-board" />
@@ -113,5 +116,39 @@ function GameShelf() {
 }
 
 export default function App() {
-  return <main className="phone"><section className="profile-hero"><div className="hero-photo"/><div className="hero-fade"/><div className="profile-details"><h1><span className="verified">✓</span> Harsh Mishra</h1><p className="handle">@hvrshugaming</p><div className="stats"><div><span>Gaming creator</span><strong>AAA · FPS · Story</strong></div></div><div className="action-row"><a className="action social-facebook" href="https://www.facebook.com/profile.php?id=61595965358490&ref=PROFILE_EDIT_xav_ig_profile_page_web" aria-label="Facebook">f</a><a className="follow" href="https://www.instagram.com/hvrshugaming/">Follow</a><a className="action social-youtube" href="https://www.youtube.com/@hvrshugaming" aria-label="YouTube">▶</a></div></div></section><section className="links-panel"><a className="featured-link" href="https://www.youtube.com/@hvrshugaming"><span className="feature-mark">▶</span><span className="feature-copy"><small className="feature-label">LATEST VIDEOS</small><strong>Watch my AAA gameplay</strong><small>New adventures, every week</small></span><span className="feature-arrow">↗</span></a><div className="desktop-bento"><a className="bento bento-instagram" href="https://www.instagram.com/hvrshugaming/"><span>◎</span><strong>Instagram</strong><small>Behind the scenes</small><i>↗</i></a><a className="bento bento-facebook" href="https://www.facebook.com/profile.php?id=61595965358490&ref=PROFILE_EDIT_xav_ig_profile_page_web"><span>f</span><strong>Facebook</strong><small>Join the community</small><i>↗</i></a><a className="bento bento-youtube" href="https://www.youtube.com/@hvrshugaming"><span>▶</span><strong>YouTube</strong><small>Watch & subscribe</small><i>↗</i></a></div><GameShelf /></section><div className="home-indicator"/></main>;
+  const [shareNotice, setShareNotice] = useState('');
+  const icon = (asset, size = 22) => <PikaIcon icon={asset} size={size} strokeWidth={1.8} />;
+  useEffect(() => {
+    document.querySelectorAll('a').forEach((link) => {
+      if (link.getAttribute('href') === '#game-search') link.href = 'https://gemsearch-chi.vercel.app/';
+      if (link.getAttribute('href')?.startsWith('#')) return;
+      link.target = '_blank';
+      link.rel = 'noreferrer';
+    });
+    const bento = document.querySelector('.desktop-bento');
+    const social = document.querySelector('.social-cluster');
+    if (bento && social && window.matchMedia('(min-width: 700px)').matches && !bento.querySelector('.desktop-social-row')) {
+      const row = document.createElement('div');
+      row.className = 'desktop-social-row';
+      row.append(social.cloneNode(true));
+      row.querySelectorAll('a').forEach((link) => { link.target = '_blank'; link.rel = 'noreferrer'; });
+      bento.append(row);
+    }
+  }, []);
+  const shareProfile = async () => {
+    const hero = document.querySelector('.profile-hero');
+    const existing = hero?.querySelector('.share-actions');
+    if (existing) { existing.remove(); return; }
+    if (!hero) return;
+    const menu = document.createElement('div');
+    menu.className = 'share-actions';
+    const copy = document.createElement('button');
+    copy.type = 'button'; copy.setAttribute('aria-label', 'Copy profile link'); copy.textContent = '📋';
+    copy.onclick = async () => { await navigator.clipboard?.writeText(window.location.href); setShareNotice('Link copied'); menu.remove(); window.setTimeout(() => setShareNotice(''), 1800); };
+    const share = document.createElement('button');
+    share.type = 'button'; share.setAttribute('aria-label', 'Share profile'); share.textContent = '↗';
+    share.onclick = async () => { await navigator.share?.({ title: 'Harsh Mishra', url: window.location.href }).catch(() => {}); };
+    menu.append(copy, share); hero.append(menu);
+  };
+  return <main className="phone"><section className="profile-hero"><div className="hero-photo"/><div className="hero-fade"/><button className="share-button" onClick={shareProfile} aria-label="Share profile">{icon(ArrowRightIcon, 22)}</button><div className="profile-details"><h1>Harsh Mishra</h1><p className="handle">@hvrshugaming</p><div className="stats"><div><span>Gaming creator</span></div></div><div className="action-row"><div className="social-cluster"><a className="action social-facebook" href="https://www.facebook.com/profile.php?id=61595965358490&ref=PROFILE_EDIT_xav_ig_profile_page_web" aria-label="Facebook">{icon(FacebookSolidIcon, 25)}</a><a className="action social-instagram" href="https://www.instagram.com/hvrshugaming/" aria-label="Instagram">{icon(InstagramSolidIcon, 25)}</a><a className="action social-youtube" href="https://www.youtube.com/@hvrshugaming" aria-label="YouTube">{icon(YoutubeSolidIcon, 25)}</a></div></div><a className="email-box" href="mailto:hvrshugaming.biz@gmail.com">hvrshugaming.biz@gmail.com</a></div></section><section className="links-panel"><div className="desktop-bento"><a className="bento bento-monitor" href="https://docs.google.com/document/d/1je0LS_mmJPL6RddwQZV3Xc_3-8nTdl_L3xveMR8S9lM/"><span className="emoji-icon" aria-hidden="true">🖥️</span><strong>Gaming Monitor Guide</strong><small>Find the right display</small><i>{icon(ArrowRightIcon, 18)}</i></a><a className="bento bento-setup" href="https://link.amazon/B0hqgVUOC"><span className="emoji-icon" aria-hidden="true">🧰</span><strong>Setup Essentials</strong><small>Gear for your setup</small><i>{icon(ArrowRightIcon, 18)}</i></a><a className="bento bento-game-search" href="#game-search"><span className="emoji-icon" aria-hidden="true">🎮</span><strong>Game Search</strong><small>Find game according to your specs</small><i>›</i></a></div><GameShelf /></section><div className="home-indicator"/></main>;
 }

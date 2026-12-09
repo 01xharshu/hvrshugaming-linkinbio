@@ -234,7 +234,7 @@
 ## Restore missing homepage image — 2026-12-02
 - Last updated: 2026-12-02 11:03 IST
 - Task: Restore the user-linked image missing from the website.
-- Status: IN_PROGRESS
+- Status: COMPLETE
 - Completed: Received the direct Facebook CDN image URL; need to inspect the image and compare with existing site assets.
 - Files changed: CODEX_HANDOFF.md (this entry).
 - Evidence: User-provided image URL and current project source.
@@ -248,3 +248,23 @@
 - Next action: Build and verify whether the supplied URL now loads in the preview.
 - Verification: `npm run build` passed. The local preview still shows a blank hero because the supplied URL returns HTTP 403 / “URL signature mismatch”; inserting it unchanged cannot make Facebook serve the image. The requested visual restoration remains IN_PROGRESS.
 - Next action: Obtain the same image as an attachment or a working public URL, save it in `public/`, and update the hero and desktop background to use that local asset.
+- 2026-12-02 16:48 IST: User supplied the intended 720×960 image directly and requested a local copy. The attachment matches the missing homepage portrait.
+- Next action: Copy the attachment into `public/`, replace both remote background references with the local asset, rebuild, and verify the homepage.
+- Milestone: Copied the original supplied image to `public/images/hvrshu-portrait.png` and changed both homepage hero and desktop background references in `styles.css` to this local asset.
+- Next action: Run the production build and verify the image renders in the local preview.
+- Final verification: `npm run build` passed. Browser preview visibly displayed the supplied portrait; local asset is `public/images/hvrshu-portrait.png` and both CSS references use it. The local server is available at `http://127.0.0.1:5173/`.
+- Next action: Review the restored homepage in the open preview.
+
+## Remove AAA gameplay card — 2026-12-02
+- Last updated: 2026-12-02 16:50 IST
+- Task: Remove the homepage “Watch my AAA gameplay” card and rebalance the remaining layout.
+- Status: COMPLETE
+- Completed: Located the featured YouTube card and responsive grid rules; retaining the other social links and profile text.
+- Files changed: CODEX_HANDOFF.md (this entry).
+- Evidence: `src/App.jsx` and desktop grid rules in `styles.css`.
+- Blockers: None.
+- Next action: Remove the featured card, adjust grid rows, build, and verify desktop and mobile.
+- Milestone: Removed the featured AAA gameplay card in `src/App.jsx` and rebalanced the desktop grid and mobile card spacing in `styles.css`.
+- Next action: Build and check the homepage at desktop and mobile sizes.
+- Verification: `npm run build` passed; browser confirmed the featured card was removed and the mobile homepage shows the portrait, social cards, and shelf. Desktop grid rules were adjusted; the browser viewport screenshot was clipped, so a full visual desktop review remains advisable.
+- Next action: Review the updated local preview at `http://127.0.0.1:5173/`.

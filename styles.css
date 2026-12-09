@@ -6,7 +6,6 @@
  .phone{width:min(1160px,100%)!important;max-width:none!important;height:auto!important;min-height:760px!important;margin:auto!important;padding:0!important;display:grid!important;grid-template-columns:1.2fr .8fr .8fr!important;grid-template-rows:355px 355px!important;gap:14px!important;overflow:visible!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
  .profile-hero{grid-row:1 / span 2!important;height:auto!important;min-height:724px!important;border-radius:30px!important;overflow:hidden!important}
  .profile-details{bottom:38px!important;left:38px!important;right:38px!important}.links-panel{display:contents!important;padding:0!important;background:transparent!important;min-height:0!important;overflow:visible!important}
- .featured-link{grid-column:2 / span 2!important;grid-row:1!important;min-height:0!important;border-radius:30px!important;padding:36px!important;grid-template-columns:72px 1fr 30px!important;gap:22px!important;background:linear-gradient(135deg,#233a36,#11191a)!important}.feature-mark{width:72px!important;height:72px!important;border-radius:20px!important;font-size:34px!important}.feature-label{font-size:11px!important}.featured-link strong{font-size:29px!important}.featured-link small{font-size:15px!important}.feature-arrow{font-size:28px!important}
  .desktop-bento{display:grid!important;grid-column:2 / span 2!important;grid-row:2!important;grid-template-columns:repeat(3,1fr)!important;gap:14px!important}.bento{position:relative;min-height:0;padding:27px;border-radius:28px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}.bento>span{position:absolute;top:24px;left:27px;font-size:38px;font-weight:700}.bento strong{font-size:19px;letter-spacing:-.04em}.bento small{margin-top:6px;color:#b7c0bf;font-size:13px}.bento i{position:absolute;right:24px;bottom:24px;font-style:normal;font-size:20px}.bento-instagram{background:linear-gradient(145deg,#4b2858,#db7055)}.bento-facebook{background:linear-gradient(145deg,#174b89,#0d243e)}.bento-youtube{background:linear-gradient(145deg,#612226,#1e1617)}
 }
 /* Collectible game shelf */
@@ -213,15 +212,12 @@
 @media(prefers-reduced-motion:reduce) { .shelf-spine { transition:none; } }
 
 /* Homepage: a calmer hierarchy with legible, useful destination cards. */
-.feature-copy { display:flex; min-width:0; flex-direction:column; align-items:flex-start; gap:7px; }
-.feature-copy strong { display:block; line-height:1.08; }
-.feature-copy small { display:block; line-height:1.4; }
-.feature-copy .feature-label { color:#bbd692; letter-spacing:.15em; }
-.featured-link, .bento, .follow, .action { transition:transform .2s ease, border-color .2s ease, background-color .2s ease; }
-.featured-link:hover, .bento:hover, .follow:hover, .action:hover { transform:translateY(-3px); }
-.featured-link:focus-visible, .bento:focus-visible, .follow:focus-visible, .action:focus-visible { outline:2px solid #d5f45f; outline-offset:4px; }
-.desktop-bento { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:10px; }
+.bento, .follow, .action { transition:transform .2s ease, border-color .2s ease, background-color .2s ease; }
+.bento:hover, .follow:hover, .action:hover { transform:translateY(-3px); }
+.bento:focus-visible, .follow:focus-visible, .action:focus-visible { outline:2px solid #d5f45f; outline-offset:4px; }
+.desktop-bento { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; width:100%; min-height:0; margin-top:10px; padding:18px; border-radius:24px; background:#fff; }
 .bento { position:relative; min-width:0; min-height:138px; padding:16px 14px; display:flex; flex-direction:column; justify-content:flex-end; gap:5px; overflow:hidden; border:1px solid #ffffff18; border-radius:18px; }
+.bento-social { min-height:92px; padding:0; align-items:center; justify-content:center; }
 .bento>span { position:absolute; top:13px; left:15px; display:grid; place-items:center; width:34px; height:34px; border:1px solid #ffffff35; border-radius:11px; background:#ffffff10; font-size:20px; font-weight:700; }
 .bento strong { font-size:14px; letter-spacing:-.03em; }
 .bento small { color:#e5e7e2b5; font-size:11px; line-height:1.35; }
@@ -229,16 +225,19 @@
 .bento-instagram { background:linear-gradient(145deg,#48334a,#835345); }
 .bento-facebook { background:linear-gradient(145deg,#253d5b,#15283b); }
 .bento-youtube { background:linear-gradient(145deg,#523033,#281a1d); }
+.bento-monitor { background:linear-gradient(145deg,#405b55,#182c2c); }
+.bento-setup { background:linear-gradient(145deg,#634d35,#2e2118); }
+.social-cluster { display:flex; gap:10px; }
+.social-cluster .action { width:46px; height:46px; flex:0 0 46px; }
+.action-row { display:flex; grid-template-columns:none; align-items:center; justify-content:center; gap:14px; }
+.action-row .follow { flex:1 1 auto; width:auto; max-width:220px; }
+.social-cluster { flex:0 0 auto; gap:7px; }
 @media(max-width:699px) {
   .phone { box-shadow:none; }
   .profile-hero { height:clamp(560px,145vw,680px); }
   .profile-details { bottom:30px; }
   .links-panel { padding:8px 20px 42px; }
-  .featured-link { min-height:118px; grid-template-columns:48px minmax(0,1fr) 20px; gap:14px; padding:20px; border:1px solid #ffffff12; }
-  .feature-mark { width:48px; height:48px; }
-  .featured-link strong { font-size:17px; }
-  .featured-link small { font-size:11px; }
-  .featured-link .feature-label { font-size:9px; }
+  .desktop-bento { margin-top:10px; padding:14px; gap:12px; border-radius:22px; }
   .game-shelf-section { margin:14px 0 0; border:1px solid #ffffff10; border-radius:20px; }
 }
 @media(min-width:700px) {
@@ -249,23 +248,21 @@
   .profile-details h1 { font-size:clamp(23px,2.6vw,32px); }
   .handle { margin-bottom:18px; }
   .stats { margin-bottom:21px; }
-  .action-row { grid-template-columns:52px 1fr 52px; gap:12px; }
+  .action-row { gap:12px; }
   .action,.follow { height:52px; }
   .follow { font-size:16px; }
-  .featured-link { grid-column:2!important; grid-row:1!important; padding:clamp(24px,3vw,36px)!important; grid-template-columns:64px minmax(0,1fr) 24px!important; gap:20px!important; border:1px solid #ffffff16; border-radius:26px!important; }
-  .feature-mark { width:64px!important; height:64px!important; border-radius:18px!important; font-size:29px!important; }
-  .featured-link strong { max-width:300px; font-size:clamp(23px,2.7vw,34px)!important; }
-  .featured-link small { font-size:13px!important; }
-  .featured-link .feature-label { font-size:10px!important; }
-  .desktop-bento { grid-column:2!important; grid-row:2!important; margin:0; gap:16px!important; }
+  .social-cluster { gap:10px; }
+  .social-cluster .action { width:44px; height:44px; flex-basis:44px; }
+  .desktop-bento { grid-column:2!important; grid-row:2!important; margin:0; gap:16px!important; padding:20px!important; }
   .bento { min-height:0; padding:22px; border-radius:24px; }
+  .bento-social { padding:0; }
   .bento>span { top:20px; left:21px; width:42px; height:42px; font-size:24px; }
   .bento strong { font-size:clamp(15px,1.6vw,19px); }
   .bento small { margin:0; font-size:12px; }
   .bento i { top:22px; right:22px; bottom:auto; }
   .game-shelf-section { grid-row:3!important; margin-top:0!important; }
 }
-@media(prefers-reduced-motion:reduce) { .featured-link,.bento,.follow,.action { transition:none; } }
+@media(prefers-reduced-motion:reduce) { .bento,.follow,.action { transition:none; } }
 
 /* Larger DVD cases standing upright on the homepage shelf. */
 .shelf-stage { min-height:220px; }
@@ -332,6 +329,92 @@
 .shelf-box-side { position:absolute; right:0; top:0; bottom:0; width:var(--shelf-depth); border:1px solid #87998d88; background:linear-gradient(90deg,#141b18,#78877d 45%,#28342e 75%,#101612); transform:rotateY(90deg); transform-origin:right center; backface-visibility:hidden; }
 .shelf-box-top { position:absolute; top:0; left:0; right:0; height:var(--shelf-depth); border:1px solid #a3b0a578; background:linear-gradient(#8c9990,#2b3730 70%,#111714); transform:rotateX(90deg); transform-origin:top center; backface-visibility:hidden; }
 @media(max-width:500px) { .shelf-spine, .shelf-spine:nth-child(2n), .shelf-spine:nth-child(3n) { --shelf-depth:15px; } }
+
+/* Compact, box-like shelf cases and a clean profile label. */
+.stats strong { display:none; }
+@media(min-width:700px) {
+  .shelf-stage { min-height:185px; }
+  .shelf-cases { height:145px; gap:12px; }
+  .shelf-spine, .shelf-spine:nth-child(2n), .shelf-spine:nth-child(3n) { flex-basis:78px; }
+}
+@media(max-width:500px) {
+  .shelf-stage { min-height:145px; }
+  .shelf-cases { height:122px; gap:6px; }
+  .shelf-spine, .shelf-spine:nth-child(2n), .shelf-spine:nth-child(3n) { flex-basis:58px; }
+}
+
+.share-button { position:absolute; top:24px; right:24px; z-index:2; width:46px; height:46px; display:grid; place-items:center; border:1px solid #ffffff45; border-radius:50%; background:#09101199; color:#fff; cursor:pointer; }
+.share-button svg { display:none; }
+.share-button::before { content:'⤴'; font-size:24px; line-height:1; }
+.share-actions { position:absolute; top:24px; right:78px; z-index:3; display:flex; gap:8px; padding:6px; border:1px solid #ffffff35; border-radius:999px; background:#091011dd; box-shadow:0 8px 24px #0005; animation:share-actions-in .18s ease-out; }
+.share-actions button { width:34px; height:34px; display:grid; place-items:center; border:1px solid #ffffff35; border-radius:50%; background:#ffffff12; color:#fff; font-size:17px; cursor:pointer; }
+@keyframes share-actions-in { from { opacity:0; transform:translateX(8px) scale(.92); } to { opacity:1; transform:none; } }
+.email-box { width:min(100%,420px); display:flex; align-items:center; justify-content:center; min-height:48px; margin:14px auto 0; padding:0 18px; border:1px solid #ffffff70; border-radius:14px; color:#f5f6f2; font-size:13px; font-weight:500; line-height:1.2; }
+.emoji-icon { font-size:30px; line-height:1; }
+@media(max-width:699px) { .share-button { top:18px; right:18px; } .share-actions { top:18px; right:72px; } .email-box { width:min(100%,420px); margin-top:12px; font-size:13px; } }
+
+/* Horizontal link rows: icon, copy, then arrow. */
+.desktop-bento { grid-template-columns:1fr; padding:0; gap:12px; background:transparent; }
+.desktop-bento .bento { min-height:112px; padding:18px 20px; display:grid; grid-template-columns:64px minmax(0,1fr) 24px; grid-template-rows:auto auto; column-gap:16px; align-content:center; background:#fff; color:#1c2927; border:1px solid #ffffff; border-radius:18px; box-shadow:0 8px 24px #0002; }
+.desktop-bento .bento { column-gap:22px; }
+.desktop-bento .bento { margin:0; padding:22px 28px; }
+.desktop-bento .bento .emoji-icon { grid-column:1; grid-row:1 / span 2; justify-self:center; align-self:center; }
+.desktop-bento .bento .emoji-icon { font-size:42px; }
+.desktop-bento .bento .emoji-icon { width:100%; height:100%; display:grid; place-items:center; line-height:1; }
+.desktop-bento .bento .emoji-icon { width:auto; height:auto; justify-self:start; align-self:center; }
+.desktop-bento .bento strong { grid-column:2; grid-row:1; align-self:end; font-size:18px; }
+.desktop-bento .bento small { grid-column:2; grid-row:2; align-self:start; color:#68736f; font-size:13px; }
+.desktop-bento .bento i { grid-column:3; grid-row:1 / span 2; position:static; align-self:center; color:#b8944d; font-size:24px; }
+.desktop-bento .bento-game-search { margin:0; }
+.shelf-heading h2 { font-size:20px; }
+.bento-game-search { width:100%; margin:0 0 24px; min-height:112px; padding:18px 20px; display:grid; grid-template-columns:64px minmax(0,1fr) 24px; grid-template-rows:auto auto; column-gap:16px; align-content:center; background:#fff; color:#1c2927; border:1px solid #fff; border-radius:18px; box-shadow:0 8px 24px #0002; }
+.bento-game-search .emoji-icon { grid-column:1; grid-row:1 / span 2; justify-self:center; align-self:center; font-size:42px; }
+.bento-game-search .emoji-icon { width:100%; height:100%; display:grid; place-items:center; line-height:1; }
+.bento-game-search .emoji-icon { width:auto; height:auto; justify-self:start; align-self:center; }
+.bento-game-search strong { grid-column:2; grid-row:1; align-self:end; font-size:18px; }
+.bento-game-search small { grid-column:2; grid-row:2; align-self:start; color:#68736f; font-size:13px; }
+.bento-game-search i { grid-column:3; grid-row:1 / span 2; align-self:center; color:#b8944d; font-size:30px; font-style:normal; }
+@media(min-width:700px) {
+  .phone { grid-template-columns:minmax(300px,.72fr) minmax(0,1.28fr)!important; }
+  .profile-hero .social-cluster { display:flex; }
+  .desktop-bento { grid-column:2!important; grid-row:1 / span 2!important; grid-template-columns:repeat(2,minmax(0,1fr))!important; grid-template-rows:140px 118px 72px!important; align-content:start; align-self:start; justify-self:stretch; width:auto!important; height:auto; min-height:0; margin-top:0; }
+  .desktop-bento .bento { min-height:120px; grid-template-columns:52px minmax(0,1fr) 18px; column-gap:18px; padding:22px 28px; }
+  .desktop-bento .bento strong { font-size:14px; line-height:1.1; }
+  .desktop-bento .bento small { font-size:11px; line-height:1.25; }
+  .desktop-bento .bento .emoji-icon { font-size:28px; }
+  .desktop-bento .bento-game-search { grid-column:1 / -1; grid-row:2; }
+  .desktop-social-row { display:none; }
+  .desktop-social-row .social-cluster { gap:12px; }
+  .desktop-social-row .action { width:48px; height:48px; flex-basis:48px; }
+}
+
+@media(min-width:700px) {
+  .profile-details { display:flex; flex-direction:column; align-items:center; }
+  .profile-details h1 { order:1; }
+  .profile-details .handle { order:2; }
+  .profile-details .stats { order:3; }
+  .profile-details .action-row { order:4; }
+  .profile-details .email-box { order:5; width:100%; }
+  .desktop-bento { grid-template-rows:170px 150px!important; }
+  .desktop-bento .bento { min-height:0; }
+  .desktop-bento .bento strong { font-size:17px; }
+  .desktop-bento .bento small { font-size:13px; }
+  .desktop-bento .bento .emoji-icon { font-size:36px; }
+  .game-shelf-section { min-height:560px; }
+  .game-shelf-section .shelf-stage { min-height:390px; padding-top:28px; }
+  .game-shelf-section .shelf-cases { height:300px; gap:18px; }
+  .game-shelf-section .shelf-spine, .game-shelf-section .shelf-spine:nth-child(2n), .game-shelf-section .shelf-spine:nth-child(3n) { flex-basis:120px; }
+}
+
+/* Desktop card order: two cards, Game Search, then social icons. */
+@media(min-width:700px) {
+  .profile-hero .social-cluster { display:none; }
+  .desktop-bento { grid-template-rows:140px 150px minmax(104px,1fr)!important; min-height:466px; }
+  .desktop-social-row { grid-column:1 / -1; grid-row:3; min-height:0; display:grid; place-items:center; border-radius:18px; background:#10191a; }
+  .desktop-social-row .social-cluster { gap:16px; }
+  .desktop-social-row .social-cluster .action { width:60px; height:60px; flex-basis:60px; }
+  .desktop-social-row .social-cluster .action svg { width:30px; height:30px; }
+}
 
 /* The selected physical case travels to the centre before its own lid opens. */
 .collection-modal.has-focused-case { overflow:hidden; }
