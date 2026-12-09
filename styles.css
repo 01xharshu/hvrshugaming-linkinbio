@@ -367,6 +367,15 @@
 .desktop-bento .bento i { grid-column:3; grid-row:1 / span 2; position:static; align-self:center; color:#b8944d; font-size:24px; }
 .desktop-bento .bento-game-search { margin:0; }
 .desktop-social-row { display:none; }
+.social-cluster .action { width:50px; height:50px; flex-basis:50px; }
+.game-case-large .case-front::after { content:""; position:absolute; z-index:3; inset:0; pointer-events:none; border-radius:inherit; background:linear-gradient(118deg, transparent 0 27%, #ffffff08 34%, #ffffff45 42%, #ffffff12 49%, transparent 59% 100%); background-size:220% 100%; background-position:140% 0; mix-blend-mode:screen; opacity:.72; animation:cover-shine 3.8s ease-in-out infinite alternate; }
+.game-case-large .case-front::before { content:""; position:absolute; z-index:4; inset:0; pointer-events:none; border-radius:inherit; box-shadow:inset 0 0 0 1px #ffffff35, inset 8px 0 18px #ffffff08, inset -10px 0 18px #0007; }
+@keyframes cover-shine { 0% { background-position:140% 0; transform:skewX(-5deg); } 48% { background-position:0 0; transform:skewX(2deg); } 100% { background-position:-120% 0; transform:skewX(6deg); } }
+.game-case-large:nth-child(3n) .case-front::after { animation-delay:-1.2s; animation-duration:4.6s; }
+.game-case-large:nth-child(3n+2) .case-front::after { animation-delay:-2.4s; animation-duration:3.3s; }
+@media(prefers-reduced-motion:reduce) { .game-case-large .case-front::after { animation:none; } }
+.game-case-large .case-front::after { animation:none; }
+.game-case-large:hover .case-front::after, .game-case-large:focus-visible .case-front::after { animation:cover-shine 1.35s ease-in-out 1; }
 .shelf-cases { justify-content:flex-start; padding:0 12px 4px; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; }
 .shelf-spine:nth-child(n+5) { display:block; }
 .shelf-heading h2 { font-size:20px; }
@@ -431,8 +440,8 @@
   .desktop-bento { grid-template-rows:140px 150px minmax(104px,1fr)!important; min-height:466px; }
   .desktop-social-row { grid-column:1 / -1; grid-row:3; min-height:0; display:grid; place-items:center; border-radius:18px; background:#10191a; }
   .desktop-social-row .social-cluster { gap:16px; }
-  .desktop-social-row .social-cluster .action { width:60px; height:60px; flex-basis:60px; }
-  .desktop-social-row .social-cluster .action svg { width:30px; height:30px; }
+  .desktop-social-row .social-cluster .action { width:66px; height:66px; flex-basis:66px; }
+  .desktop-social-row .social-cluster .action svg { width:33px; height:33px; }
 }
 
 /* The selected physical case travels to the centre before its own lid opens. */
